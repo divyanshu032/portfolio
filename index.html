@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divyanshu Agarwal - MERN Stack Developer</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #030712; /* Very dark blue/black */
+            --navy: #0a1128;
+            --accent: #00f3ff;
+            --accent-glow: rgba(0, 243, 255, 0.5);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-heading: 'Poppins', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 243, 255, 0.3);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        #particles-js {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, var(--navy) 0%, var(--bg-color) 100%);
+        }
+
+        /* Generic Section Styling */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 5rem 10%;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            text-align: center;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+            border-radius: 2px;
+        }
+
+        /* Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 1. HERO SECTION */
+        #hero {
+            text-align: center;
+        }
+        .hero-name {
+            font-family: var(--font-heading);
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 20px rgba(0, 243, 255, 0.2));
+        }
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+        }
+        .typing-container {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--accent);
+            height: 30px;
+            display: inline-block;
+            border-right: 2px solid var(--accent);
+            padding-right: 5px;
+            animation: blink 0.75s step-end infinite;
+        }
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+
+        /* 2. SUMMARY */
+        .summary-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            text-align: center;
+            max-width: 900px;
+            color: var(--text-muted);
+        }
+        .summary-text span {
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* 3. EDUCATION */
+        .edu-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            width: 100%;
+            max-width: 900px;
+        }
+        .edu-card {
+            background: rgba(10, 17, 40, 0.6);
+            border-left: 4px solid var(--accent);
+            padding: 2rem;
+            border-radius: 0 10px 10px 0;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .edu-card:hover {
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.15);
+            transform: translateX(10px);
+        }
+        .edu-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .edu-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        .edu-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* 4. SKILLS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .skill-category h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background: var(--accent);
+            width: 0;
+            box-shadow: 0 0 10px var(--accent);
+            border-radius: 3px;
+            transition: width 1.5s cubic-bezier(0.1, 0.7, 1.0, 0.1);
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .tech-tags span {
+            background: rgba(0, 243, 255, 0.1);
+            color: var(--accent);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: all 0.3s;
+        }
+        .tech-tags span:hover {
+            box-shadow: 0 0 10px var(--accent-glow);
+            background: rgba(0, 243, 255, 0.2);
+        }
+
+        /* 5. PROJECTS */
+        .project-card {
+            background: rgba(10, 17, 40, 0.8);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 15px;
+            padding: 3rem;
+            max-width: 900px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 243, 255, 0.1);
+        }
+        .project-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .project-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        .project-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        .project-features li {
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .project-features li i {
+            color: var(--accent);
+        }
+        .project-tech {
+            font-family: var(--font-heading);
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+
+        /* 6. STRENGTHS */
+        .strengths-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 900px;
+        }
+        .strength-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .strength-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
+            transform: scale(1.05);
+        }
+        .strength-card i {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        /* 7. CAREER GOAL */
+        .goal-container {
+            position: relative;
+            max-width: 800px;
+            text-align: center;
+            padding: 3rem;
+        }
+        .goal-container i {
+            font-size: 3rem;
+            color: rgba(0, 243, 255, 0.2);
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .goal-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--text-main);
+            position: relative;
+            z-index: 1;
+            margin-top: 2rem;
+        }
+
+        /* 8. CONTACT */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            width: 100%;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(10, 17, 40, 0.5);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s;
+        }
+        .contact-item:hover {
+            background: rgba(0, 243, 255, 0.1);
+            border-color: var(--accent);
+        }
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        .contact-details h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .contact-details p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* 9. OUTRO */
+        #outro {
+            background: var(--bg-color);
+            z-index: 10;
+        }
+        .outro-title {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .outro-sub {
+            font-size: 1.5rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+        
+        /* Fade out cinematic effect */
+        .fade-out-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+            transition: opacity 3s ease;
+        }
+        body.fade-out-end .fade-out-overlay {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-name { font-size: 3rem; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+    <div class="fade-out-overlay"></div>
+
+    <!-- 1. HERO INTRO -->
+    <section id="hero">
+        <h1 class="hero-name reveal">Divyanshu Agarwal</h1>
+        <h2 class="hero-title reveal" style="transition-delay: 0.2s;">MERN Stack Developer</h2>
+        <div class="reveal" style="transition-delay: 0.4s;">
+            <span class="typing-container" id="typing-text"></span>
+        </div>
+    </section>
+
+    <!-- 2. PROFESSIONAL SUMMARY -->
+    <section id="summary">
+        <h2 class="section-title reveal">Professional Summary</h2>
+        <p class="summary-text reveal">
+            Passionate and dedicated <span>MERN Stack Developer</span> with a strong foundation in full-stack web development. Skilled in designing responsive user interfaces and building scalable backend systems. Experienced in developing real-world applications using modern technologies and best coding practices. Strong problem-solving ability with a keen interest in <span>Artificial Intelligence</span> and innovative solutions. Committed to continuous learning and building impactful digital products.
+        </p>
+    </section>
+
+    <!-- 3. EDUCATION -->
+    <section id="education">
+        <h2 class="section-title reveal">Education</h2>
+        <div class="edu-container">
+            <div class="edu-card reveal">
+                <h3>Master of Computer Applications (MCA)</h3>
+                <h4>GL Bajaj Institute of Technology and Management, Greater Noida</h4>
+                <p><strong>Relevant Coursework:</strong> Advanced Data Structures, OOPs, DBMS, Web Development, Software Engineering, Cloud Basics</p>
+            </div>
+            <div class="edu-card reveal" style="transition-delay: 0.2s;">
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <h4>Dr. M.P.S Memorial College of Business Studies, Agra</h4>
+                <p><strong>Relevant Coursework:</strong> Data Structures & Algorithms (DSA), Object-Oriented Programming (OOPs), Computer Networks, Database Fundamentals, Operating Systems</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TECHNICAL SKILLS -->
+    <section id="skills">
+        <h2 class="section-title reveal">Technical Skills</h2>
+        <div class="skills-grid">
+            
+            <div class="skill-category reveal">
+                <h3><i class="fas fa-laptop-code"></i> Frontend</h3>
+                <div class="skill-item">
+                    <div class="skill-info"><span>React.js (Hooks, State)</span><span>90%</span></div>
+                    <div class="progress-bar"><div class="progress" data-width="90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>JavaScript (ES6+, DOM)</span><span>85%</span></div>
+                    <div class="progress-bar"><div class="progress" data-width="85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>HTML5 & CSS3</span><span>95%</span></div>
+                    <div class="progress-bar"><div class="progress" data-width="95%"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-category reveal" style="transition-delay: 0.2s;">
+                <h3><i class="fas fa-server"></i> Backend</h3>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Node.js</span><span>80%</span></div>
+                    <div class="progress-bar"><div class="progress" data-width="80%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Express.js (REST APIs)</span><span>85%</span></div>
+                    <div class="progress-bar"><div class="progress" data-width="85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Authentication & Auth</span><span>75%</span></div>
+                    <div class="progress-bar"><div class="progress" data-width="75%"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-category reveal">
+                <h3><i class="fas fa-database"></i> Database</h3>
+                <div class="skill-item">
+                    <div class="skill-info"><span>MongoDB (CRUD, Schema)</span><span>85%</span></div>
+                    <div class="progress-bar"><div class="progress" data-width="85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-info"><span>Mongoose ORM</span><span>80%</span></div>
+                    <div class="progress-bar"><div class="progress" data-width="80%"></div></div>
+                </div>
+            </div>
+
+            <div class="skill-category reveal" style="transition-delay: 0.2s;">
+                <h3><i class="fas fa-tools"></i> Tools & Tech</h3>
+                <div class="tech-tags">
+                    <span>Git & GitHub</span>
+                    <span>Postman</span>
+                    <span>VS Code</span>
+                    <span>REST APIs</span>
+                    <span>Responsive Design</span>
+                    <span>Debugging</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5. PROJECT SHOWCASE -->
+    <section id="projects">
+        <h2 class="section-title reveal">Featured Project</h2>
+        <div class="project-card reveal">
+            <h3 class="project-title">RAG-Based AI Teaching Assistant</h3>
+            <p class="project-desc">
+                An intelligent system designed to enhance learning using Retrieval-Augmented Generation. It combines Artificial Intelligence, Machine Learning, and Natural Language Processing to deliver accurate and context-aware responses.
+            </p>
+            <ul class="project-features">
+                <li><i class="fas fa-check-circle"></i> Smart search & knowledge retrieval</li>
+                <li><i class="fas fa-check-circle"></i> Context-aware AI responses</li>
+                <li><i class="fas fa-check-circle"></i> Fast and efficient learning assistance</li>
+                <li><i class="fas fa-check-circle"></i> Data-driven insights</li>
+            </ul>
+            <div class="project-tech">
+                REACT.JS | NODE.JS | MONGODB | APIS | NLP
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. STRENGTHS -->
+    <section id="strengths">
+        <h2 class="section-title reveal">Strengths</h2>
+        <div class="strengths-grid reveal">
+            <div class="strength-card"><i class="fas fa-bolt"></i> Quick Learner</div>
+            <div class="strength-card"><i class="fas fa-puzzle-piece"></i> Strong Problem-Solving</div>
+            <div class="strength-card"><i class="fas fa-sync-alt"></i> Adaptable to New Tech</div>
+            <div class="strength-card"><i class="fas fa-users"></i> Team Player</div>
+            <div class="strength-card"><i class="fas fa-brain"></i> Passionate about AI</div>
+        </div>
+    </section>
+
+    <!-- 7. CAREER GOAL -->
+    <section id="goal">
+        <h2 class="section-title reveal">Career Goal</h2>
+        <div class="goal-container reveal">
+            <i class="fas fa-quote-left"></i>
+            <p class="goal-text">
+                "To become a highly skilled Software Developer and contribute to innovative and impactful projects. I aim to continuously grow my expertise in full-stack development and Artificial Intelligence while building solutions that create real-world value."
+            </p>
+        </div>
+    </section>
+
+    <!-- 8. CONTACT -->
+    <section id="contact">
+        <h2 class="section-title reveal">Let's Connect</h2>
+        <div class="contact-grid">
+            <div class="contact-item reveal">
+                <i class="fas fa-envelope"></i>
+                <div class="contact-details">
+                    <h4>Email</h4>
+                    <p>agarwaldivyanshu426@gmail.com</p>
+                </div>
+            </div>
+            <div class="contact-item reveal" style="transition-delay: 0.1s;">
+                <i class="fas fa-phone-alt"></i>
+                <div class="contact-details">
+                    <h4>Phone</h4>
+                    <p>+91 7618606547</p>
+                </div>
+            </div>
+            <div class="contact-item reveal" style="transition-delay: 0.2s;">
+                <i class="fab fa-github"></i>
+                <div class="contact-details">
+                    <h4>GitHub</h4>
+                    <p>github.com/divyanshu032</p>
+                </div>
+            </div>
+            <div class="contact-item reveal" style="transition-delay: 0.3s;">
+                <i class="fab fa-linkedin"></i>
+                <div class="contact-details">
+                    <h4>LinkedIn</h4>
+                    <p>in/divyanshuagarwal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. OUTRO -->
+    <section id="outro">
+        <h1 class="outro-title reveal">Thank You for Watching</h1>
+        <p class="outro-sub reveal" style="transition-delay: 0.3s;">Let's Build Something Amazing Together 🚀</p>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // --- Particles JS Config ---
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#00f3ff" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#00f3ff",
+                    "opacity": 0.1,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 1.5,
+                    "direction": "none",
+                    "random": true,
+                    "out_mode": "out"
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": { "distance": 200, "line_linked": { "opacity": 0.3 } }
+                }
+            },
+            "retina_detect": true
+        });
+
+        // --- Typing Effect ---
+        const textToType = "Building Scalable • Modern • User-Friendly Web Applications";
+        const typingElement = document.getElementById("typing-text");
+        let i = 0;
+        
+        function typeWriter() {
+            if (i < textToType.length) {
+                typingElement.innerHTML += textToType.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+        
+        // Start typing effect slightly after load
+        setTimeout(typeWriter, 1000);
+
+        // --- Scroll Reveal & Progress Bar Animation ---
+        const reveals = document.querySelectorAll(".reveal");
+        const progressBars = document.querySelectorAll(".progress");
+
+        function checkReveal() {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            reveals.forEach(reveal => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add("active");
+                }
+            });
+
+            progressBars.forEach(bar => {
+                const elementTop = bar.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    bar.style.width = bar.getAttribute('data-width');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', checkReveal);
+        checkReveal(); // Check on load
+
+        // --- Auto Scroll (Cinematic Video Feel) ---
+        // Will start scrolling after 4 seconds to let the intro play
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+                // Target duration: ~85 seconds total for the scroll
+                const duration = 85000; 
+                const startTime = performance.now();
+                let isAutoScrolling = true;
+
+                // Stop auto-scroll if user interacts (scroll wheel, touch, or click)
+                window.addEventListener('wheel', () => isAutoScrolling = false);
+                window.addEventListener('touchstart', () => isAutoScrolling = false);
+                window.addEventListener('mousedown', () => isAutoScrolling = false);
+
+                function scrollStep(timestamp) {
+                    if (!isAutoScrolling) return; // Stop if user took control
+
+                    const elapsed = timestamp - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    // Use ease-in-out easing function for smoother start and end
+                    const easeProgress = progress < 0.5 
+                        ? 2 * progress * progress 
+                        : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+
+                    window.scrollTo(0, totalHeight * easeProgress);
+
+                    if (progress < 1) {
+                        requestAnimationFrame(scrollStep);
+                    } else {
+                        // Reached the end, trigger cinematic fade out
+                        setTimeout(() => {
+                            document.body.classList.add('fade-out-end');
+                        }, 2000);
+                    }
+                }
+                
+                requestAnimationFrame(scrollStep);
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
